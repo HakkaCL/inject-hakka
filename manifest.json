@@ -1,0 +1,49 @@
+{
+    "manifest_version": 3,
+    "name": "__MSG_extensionName__",
+    "version": "0.1.0",
+    "description": "__MSG_extensionDescription__",
+    "homepage_url": "https://github.com/HakkaCL/inject-hakka",
+    "icons": {
+        "48": "icons/48.png",
+        "96": "icons/96.png",
+        "128": "icons/128.png"
+    },
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content.js"],
+            "css": ["content.css"],
+            "all_frames": true,
+            "run_at": "document_end"
+        }
+    ],
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "permissions": ["contextMenus", "storage"],
+    "commands": {
+        "toggle-hakka": {
+            "suggested_key": {
+                "default": "Alt+Shift+H"
+            },
+            "description": "__MSG_commandToggleHakka__"
+        }
+    },
+    "default_locale": "en",
+    "action": {
+        "default_icon": "icons/96.png",
+        "default_title": "__MSG_extensionName__",
+        "default_popup": "popup.html"
+    },
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "inject-hakka@hakkacl.org",
+            "strict_min_version": "121.0",
+            "data_collection_permissions": {
+                "required": ["none"]
+            }
+        }
+    }
+}

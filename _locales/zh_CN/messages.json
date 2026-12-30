@@ -1,0 +1,56 @@
+{
+    "langCode": {
+        "message": "zh-CN"
+    },
+    "extensionName": {
+        "message": "注入客拼 Inject Hakka"
+    },
+    "extensionDescription": {
+        "message": "自动为网页汉字标注客家话拼音（标准惠阳腔），支持扩展客拼、调符、广东 1960、香港罗马字与 IPA。"
+    },
+    "contextMenuItemDoInjectHakka": {
+        "message": "注入客拼"
+    },
+    "popupCheckboxText": {
+        "message": "注入客拼"
+    },
+    "popupContourCheckboxText": {
+        "message": "调形显示"
+    },
+    "popupRubySizeText": {
+        "message": "拼音大小"
+    },
+    "popupColorModeText": {
+        "message": "声韵分色"
+    },
+    "popupNotationText": {
+        "message": "标音方案"
+    },
+    "popupNlFuzzyText": {
+        "message": "泥来合流 (n- → l-)"
+    },
+    "notationHpp": {
+        "message": "扩展客拼 (hag7)"
+    },
+    "notationHppDiacritic": {
+        "message": "客拼调符 (hagˋ)"
+    },
+    "notationGd": {
+        "message": "广东 1960 (hag5)"
+    },
+    "notationHkilang": {
+        "message": "香港罗马字 (hăk)"
+    },
+    "notationIpa": {
+        "message": "国际音标 (hak¹)"
+    },
+    "refreshPromptText": {
+        "message": "请刷新页面使更改生效。"
+    },
+    "refreshButtonText": {
+        "message": "刷新"
+    },
+    "commandToggleHakka": {
+        "message": "开关客拼显示"
+    }
+}

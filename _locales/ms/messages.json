@@ -1,0 +1,56 @@
+{
+    "langCode": {
+        "message": "ms"
+    },
+    "extensionName": {
+        "message": "注入客拼 Sisip Hakka"
+    },
+    "extensionDescription": {
+        "message": "自動為網頁漢字標註客家話拼音（標準惠陽腔）。｜Sisip sebutan Hakka (loghat Huiyang Standard) secara automatik pada aksara Cina di web."
+    },
+    "contextMenuItemDoInjectHakka": {
+        "message": "Sisip Hakka"
+    },
+    "popupCheckboxText": {
+        "message": "Sisip Hakka"
+    },
+    "popupContourCheckboxText": {
+        "message": "Papar kontur nada"
+    },
+    "popupRubySizeText": {
+        "message": "Saiz anotasi"
+    },
+    "popupColorModeText": {
+        "message": "Warna mengikut bunyi"
+    },
+    "popupNotationText": {
+        "message": "Skim perumian"
+    },
+    "popupNlFuzzyText": {
+        "message": "Gabung n- → l-"
+    },
+    "notationHpp": {
+        "message": "H++ (hag7)"
+    },
+    "notationHppDiacritic": {
+        "message": "Diakritik H++ (hagˋ)"
+    },
+    "notationGd": {
+        "message": "Guangdong 1960 (hag5)"
+    },
+    "notationHkilang": {
+        "message": "HKILANG (hăk)"
+    },
+    "notationIpa": {
+        "message": "IPA (hak¹)"
+    },
+    "refreshPromptText": {
+        "message": "Sila muat semula halaman untuk mengaktifkan perubahan."
+    },
+    "refreshButtonText": {
+        "message": "Muat semula"
+    },
+    "commandToggleHakka": {
+        "message": "Togol paparan Hakka"
+    }
+}

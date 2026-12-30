@@ -1,0 +1,48 @@
+name: Lint, Test & Build
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
+    release:
+        types:
+            - created
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - name: Checkout Latest Code
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install Dependencies
+              run: npm ci
+
+            - name: Build Extension
+              run: |
+                  npm run build
+                  npm run build:chrome
+                  npm run build:firefox
+
+            - name: Run Tests
+              run: npm test
+
+            - name: Release
+              if: ${{ github.event_name == 'release' }}
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  (cd dist-chrome && zip -r ../inject-hakka-chrome.zip .)
+                  (cd dist-firefox && zip -r ../inject-hakka-firefox.zip .)
+                  gh release upload ${{ github.ref_name }} inject-hakka-chrome.zip inject-hakka-firefox.zip --clobber

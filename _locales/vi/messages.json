@@ -1,0 +1,56 @@
+{
+    "langCode": {
+        "message": "vi"
+    },
+    "extensionName": {
+        "message": "注入客拼 Chú âm tiếng Khách (Hakka)"
+    },
+    "extensionDescription": {
+        "message": "自動為網頁漢字標註客家話拼音（標準惠陽腔）。｜Tự động thêm phiên âm tiếng Khách (giọng Huệ Dương chuẩn) lên chữ Hán trên web."
+    },
+    "contextMenuItemDoInjectHakka": {
+        "message": "Chú âm tiếng Khách"
+    },
+    "popupCheckboxText": {
+        "message": "Chú âm tiếng Khách"
+    },
+    "popupContourCheckboxText": {
+        "message": "Hiển thị nét thanh điệu"
+    },
+    "popupRubySizeText": {
+        "message": "Cỡ chữ chú âm"
+    },
+    "popupColorModeText": {
+        "message": "Phân màu âm vị"
+    },
+    "popupNotationText": {
+        "message": "Hệ phiên âm"
+    },
+    "popupNlFuzzyText": {
+        "message": "Gộp âm n- → l-"
+    },
+    "notationHpp": {
+        "message": "H++ (hag7)"
+    },
+    "notationHppDiacritic": {
+        "message": "H++ dấu thanh (hagˋ)"
+    },
+    "notationGd": {
+        "message": "Guangdong 1960 (hag5)"
+    },
+    "notationHkilang": {
+        "message": "HKILANG (hăk)"
+    },
+    "notationIpa": {
+        "message": "IPA (hak¹)"
+    },
+    "refreshPromptText": {
+        "message": "Vui lòng tải lại trang để áp dụng thay đổi."
+    },
+    "refreshButtonText": {
+        "message": "Tải lại"
+    },
+    "commandToggleHakka": {
+        "message": "Bật/tắt hiển thị chú âm Khách"
+    }
+}

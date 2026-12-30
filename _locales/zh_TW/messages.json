@@ -1,0 +1,56 @@
+{
+    "langCode": {
+        "message": "zh-TW"
+    },
+    "extensionName": {
+        "message": "注入客拼 Inject Hakka"
+    },
+    "extensionDescription": {
+        "message": "自動為網頁漢字標註客家話拼音（標準惠陽腔），支援擴展客拼、調符、廣東 1960、香港羅馬字與 IPA。"
+    },
+    "contextMenuItemDoInjectHakka": {
+        "message": "注入客拼"
+    },
+    "popupCheckboxText": {
+        "message": ""
+    },
+    "popupContourCheckboxText": {
+        "message": ""
+    },
+    "popupRubySizeText": {
+        "message": ""
+    },
+    "popupColorModeText": {
+        "message": ""
+    },
+    "popupNotationText": {
+        "message": ""
+    },
+    "popupNlFuzzyText": {
+        "message": ""
+    },
+    "notationHpp": {
+        "message": "擴展客拼 (hag7)"
+    },
+    "notationHppDiacritic": {
+        "message": "客拼調符 (hagˋ)"
+    },
+    "notationGd": {
+        "message": "廣東 1960 (hag5)"
+    },
+    "notationHkilang": {
+        "message": "香港羅馬字 (hăk)"
+    },
+    "notationIpa": {
+        "message": "國際音標 (hak¹)"
+    },
+    "refreshPromptText": {
+        "message": "請重新載入頁面以使變更生效。"
+    },
+    "refreshButtonText": {
+        "message": "重新載入"
+    },
+    "commandToggleHakka": {
+        "message": "開關客拼顯示"
+    }
+}

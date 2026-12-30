@@ -1,0 +1,56 @@
+{
+    "langCode": {
+        "message": "en"
+    },
+    "extensionName": {
+        "message": "注入客拼 Inject Hakka"
+    },
+    "extensionDescription": {
+        "message": "自動為網頁漢字標註客家話拼音（標準惠陽腔），支援五種標音方案與趙氏調形。｜Auto-annotate Chinese webpages with Standard Huiyang Hakka romanization."
+    },
+    "contextMenuItemDoInjectHakka": {
+        "message": "Inject Hakka"
+    },
+    "popupCheckboxText": {
+        "message": "Inject Hakka"
+    },
+    "popupContourCheckboxText": {
+        "message": "Display tone contours"
+    },
+    "popupRubySizeText": {
+        "message": "Annotation size"
+    },
+    "popupColorModeText": {
+        "message": "Color-coded phonetics"
+    },
+    "popupNotationText": {
+        "message": "Romanization scheme"
+    },
+    "popupNlFuzzyText": {
+        "message": "Merge n- → l-"
+    },
+    "notationHpp": {
+        "message": "H++ (hag7)"
+    },
+    "notationHppDiacritic": {
+        "message": "H++ Diacritic (hagˋ)"
+    },
+    "notationGd": {
+        "message": "Guangdong 1960 (hag5)"
+    },
+    "notationHkilang": {
+        "message": "HKILANG (hăk)"
+    },
+    "notationIpa": {
+        "message": "IPA (hak¹)"
+    },
+    "refreshPromptText": {
+        "message": "Please refresh the page for the change to take effect."
+    },
+    "refreshButtonText": {
+        "message": "Refresh"
+    },
+    "commandToggleHakka": {
+        "message": "Toggle Hakka annotation display"
+    }
+}

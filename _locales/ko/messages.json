@@ -1,0 +1,56 @@
+{
+    "langCode": {
+        "message": "ko"
+    },
+    "extensionName": {
+        "message": "注入客拼 객병(客拼)을 주입"
+    },
+    "extensionDescription": {
+        "message": "自動為網頁漢字標註客家話拼音（標準惠陽腔）。｜웹페이지 한자에 하카어(표준 혜양강) 발음을 자동 표기하는 확장 프로그램."
+    },
+    "contextMenuItemDoInjectHakka": {
+        "message": "객병(客拼)을 주입"
+    },
+    "popupCheckboxText": {
+        "message": "객병(客拼)을 주입"
+    },
+    "popupContourCheckboxText": {
+        "message": "조형을 표시"
+    },
+    "popupRubySizeText": {
+        "message": "발음 크기"
+    },
+    "popupColorModeText": {
+        "message": "성모·운모·성조 색상"
+    },
+    "popupNotationText": {
+        "message": "표기 방식"
+    },
+    "popupNlFuzzyText": {
+        "message": "n- → l- 합류"
+    },
+    "notationHpp": {
+        "message": "확장 객병 H++ (hag7)"
+    },
+    "notationHppDiacritic": {
+        "message": "객병 성조 부호 (hagˋ)"
+    },
+    "notationGd": {
+        "message": "광둥 1960 (hag5)"
+    },
+    "notationHkilang": {
+        "message": "HKILANG (hăk)"
+    },
+    "notationIpa": {
+        "message": "IPA (hak¹)"
+    },
+    "refreshPromptText": {
+        "message": "변경사항을 적용하려면 페이지를 다시 로드하세요."
+    },
+    "refreshButtonText": {
+        "message": "다시 로드"
+    },
+    "commandToggleHakka": {
+        "message": "객병(客拼) 표시 전환"
+    }
+}

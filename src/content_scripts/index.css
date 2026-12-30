@@ -1,0 +1,271 @@
+/* Preserve a replaced TextNode as a single flex/grid/box item so nowrap flex
+   containers, gap, flex-direction: column, and grid tracks never shatter text
+   into one item per character. */
+span.inject-hakka-group {
+    min-width: 0;
+}
+
+/* Scale annotation size optically across three user-selectable presets
+   (sm / md / lg) while inheriting the host page's own typeface, and reserve
+   matching vertical room inside the ruby itself without mutating the host
+   page's own block line-height. */
+ruby.inject-hakka {
+    --inject-hakka-rt-size: clamp(0.625rem, 0.58em, 0.95rem);
+    --inject-hakka-lh-factor: 1.92;
+    /* Color-blind-safe 4-role palette (default ON):
+       Initial = indigo-violet, Final = teal,
+       High tones 1(44)/5(53)/8(5) = amber, Low tones 2(11)/3(31)/7(1) = crimson */
+    --inject-hakka-c-i: color-mix(in srgb, currentColor 22%, #6d28d9);
+    --inject-hakka-c-f: color-mix(in srgb, currentColor 18%, #0f766e);
+    --inject-hakka-c-t-high: color-mix(in srgb, currentColor 15%, #b45309);
+    --inject-hakka-c-t-low: color-mix(in srgb, currentColor 15%, #dc2626);
+    ruby-align: center;
+    ruby-position: over;
+    line-height: calc(1em + var(--inject-hakka-lh-factor) * var(--inject-hakka-rt-size));
+}
+
+/* High-contrast luminous shades for dark themes and colored banners (light text) */
+ruby.inject-hakka[data-light-text] {
+    --inject-hakka-c-i: color-mix(in srgb, currentColor 54%, #a78bfa);
+    --inject-hakka-c-f: color-mix(in srgb, currentColor 50%, #2dd4bf);
+    --inject-hakka-c-t-high: color-mix(in srgb, currentColor 40%, #fbbf24);
+    --inject-hakka-c-t-low: color-mix(in srgb, currentColor 46%, #fb7185);
+}
+
+html[data-inject-hakka-size='sm'] ruby.inject-hakka {
+    --inject-hakka-rt-size: clamp(0.5625rem, 0.5em, 0.85rem);
+    --inject-hakka-lh-factor: 2;
+}
+
+html[data-inject-hakka-size='lg'] ruby.inject-hakka {
+    --inject-hakka-rt-size: clamp(0.6875rem, 0.66em, 1.05rem);
+    --inject-hakka-lh-factor: 1.86;
+}
+
+/* Monochrome fallback when color-coded phonetics are turned off */
+html[data-inject-hakka-color='off'] ruby.inject-hakka {
+    --inject-hakka-c-i: color-mix(in srgb, currentColor 90%, transparent);
+    --inject-hakka-c-f: color-mix(in srgb, currentColor 90%, transparent);
+    --inject-hakka-c-t-high: color-mix(in srgb, currentColor 90%, transparent);
+    --inject-hakka-c-t-low: color-mix(in srgb, currentColor 90%, transparent);
+}
+
+/* When the annotations are hidden, let the host line-height apply again. */
+html.inject-hakka-hidden ruby.inject-hakka {
+    line-height: inherit;
+}
+
+/* Inherit host font family, normalize weight/style, and keep crisp spacing. */
+ruby.inject-hakka > rt {
+    font-size: var(--inject-hakka-rt-size);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.15;
+    font-variant: normal;
+    text-transform: none;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    padding-inline: 0.14em;
+    padding-bottom: 0.1em;
+    color: color-mix(in srgb, currentColor 90%, transparent);
+    user-select: none;
+}
+
+/* Gently tighten long 5+ character syllables (e.g. ngied8, ngiong2) */
+ruby.inject-hakka > rt[data-width='mid'] {
+    font-size: calc(var(--inject-hakka-rt-size) * 0.94);
+    letter-spacing: -0.035em;
+    padding-inline: 0.1em;
+}
+
+ruby.inject-hakka > rt[data-width='long'] {
+    font-size: calc(var(--inject-hakka-rt-size) * 0.86);
+    letter-spacing: -0.045em;
+    padding-inline: 0.08em;
+}
+
+ruby.inject-hakka > rt[data-i]::before {
+    content: attr(data-i);
+    color: var(--inject-hakka-c-i);
+}
+
+ruby.inject-hakka > rt > span::before {
+    content: attr(data-f);
+    color: var(--inject-hakka-c-f);
+}
+
+ruby.inject-hakka > rt[data-t]::after {
+    content: attr(data-t);
+    color: var(--inject-hakka-c-t-high);
+    font-weight: 500;
+}
+
+ruby.inject-hakka > rt[data-reg='low']::after {
+    color: var(--inject-hakka-c-t-low);
+}
+
+html[data-inject-hakka-color='off'] ruby.inject-hakka > rt[data-t]::after {
+    font-weight: 400;
+}
+
+/* Pure-CSS Chao pitch contour letters for Standard Huiyang 6 tones:
+   1 = 44 (high-mid level)     2 = 11 (low level)
+   3 = 31 (low falling)        5 = 53 (high falling)
+   7 = 1  (short low checked)  8 = 5  (short high checked)
+   100% CSP-safe (no data: URIs) and zero selectable text nodes inside <rt>. */
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht] > span::after {
+    content: '';
+    display: inline-block;
+    width: 0.44em;
+    height: 0.9em;
+    margin-left: 0.06em;
+    margin-right: 0.03em;
+    vertical-align: -0.14em;
+    color: var(--inject-hakka-c-t-high);
+    background-repeat: no-repeat;
+}
+
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-reg='low'] > span::after {
+    color: var(--inject-hakka-c-t-low);
+}
+
+/* 1: 44 high-mid level */
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht='1'] > span::after {
+    background-image:
+        linear-gradient(currentColor, currentColor),
+        linear-gradient(
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
+        );
+    background-size:
+        86% 16%,
+        max(1.2px, 24%) 92%;
+    background-position:
+        0% 24%,
+        100% 50%;
+}
+
+/* 2: 11 low level */
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht='2'] > span::after {
+    background-image:
+        linear-gradient(currentColor, currentColor),
+        linear-gradient(
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
+        );
+    background-size:
+        86% 16%,
+        max(1.2px, 24%) 92%;
+    background-position:
+        0% 96%,
+        100% 50%;
+}
+
+/* 3: 31 low falling */
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht='3'] > span::after {
+    background-image:
+        linear-gradient(to top right, transparent 38%, currentColor 42%, currentColor 58%, transparent 62%),
+        linear-gradient(
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
+        );
+    background-size:
+        84% 50%,
+        max(1.2px, 24%) 92%;
+    background-position:
+        0% 94%,
+        100% 50%;
+}
+
+/* 5: 53 high falling */
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht='5'] > span::after {
+    background-image:
+        linear-gradient(to top right, transparent 38%, currentColor 42%, currentColor 58%, transparent 62%),
+        linear-gradient(
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
+        );
+    background-size:
+        84% 50%,
+        max(1.2px, 24%) 92%;
+    background-position:
+        0% 4%,
+        100% 50%;
+}
+
+/* 7: 1 short low checked */
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht='7'] > span::after {
+    background-image:
+        linear-gradient(currentColor, currentColor),
+        linear-gradient(
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
+        );
+    background-size:
+        58% 16%,
+        max(1.2px, 24%) 92%;
+    background-position:
+        52% 96%,
+        100% 50%;
+}
+
+/* 8: 5 short high checked */
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht='8'] > span::after {
+    background-image:
+        linear-gradient(currentColor, currentColor),
+        linear-gradient(
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
+        );
+    background-size:
+        58% 16%,
+        max(1.2px, 24%) 92%;
+    background-position:
+        52% 4%,
+        100% 50%;
+}
+
+/* Pitch-stepped numerals when contour mode is on — skip IPA superscript tones
+   ('sup') and trailing H++ diacritics ('diac') so they stay crisp and aligned. */
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-t]:not([data-t-style])::after {
+    display: inline-block;
+    font-size: 0.62em;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    margin-left: 0.03em;
+}
+
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht='8']:not([data-t-style])::after {
+    transform: translateY(-0.28em);
+}
+
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht='1']:not([data-t-style])::after {
+    transform: translateY(-0.2em);
+}
+
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht='5']:not([data-t-style])::after {
+    transform: translateY(-0.16em);
+}
+
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht='3']:not([data-t-style])::after {
+    transform: translateY(0.1em);
+}
+
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht='2']:not([data-t-style])::after,
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-ht='7']:not([data-t-style])::after {
+    transform: translateY(0.22em);
+}
+
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-width='mid'] {
+    padding-inline: 0.13em;
+}
+
+html[data-inject-hakka-contour='on'] ruby.inject-hakka > rt[data-width='long'] {
+    font-size: calc(var(--inject-hakka-rt-size) * 0.84);
+    padding-inline: 0.12em;
+}
+
+html.inject-hakka-hidden ruby.inject-hakka > rt {
+    display: none;
+}

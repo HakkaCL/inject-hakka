@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 966 256" width="966" height="256" role="img" aria-labelledby="title">
+  <title id="title">HakkaCL Logo (Horizontal)</title>
+  <g id="symbol" transform="translate(16, 26) scale(0.8)">
+  <path fill="#1C365B" d="M24 24 H92 V52 H56 V204 H92 V232 H24 Z"/>
+  <path fill="#1C365B" d="M164 24 H232 V232 H164 V204 H200 V52 H164 Z"/>
+  <path fill="#C8523F" d="M72 130 H106.2 L138.2 98 H184 V126 H149.8 L117.8 158 H72 Z"/>
+  </g>
+  <g id="wordmark">
+  <path fill="#1C365B" d="M254 72 H272.67 V119.6 H319.33 V72 H338 V184 H319.33 V135.93 H272.67 V184 H254 Z"/>
+  <path fill="#1C365B" fill-rule="evenodd" d="M394.93 99.07 A43.87 43.87 0 1 1 394.93 186.8 A43.87 43.87 0 1 1 394.93 99.07 Z M394.93 115.87 A25.2 27.07 0 1 0 394.93 170 A25.2 27.07 0 1 0 394.93 115.87 Z"/>
+  <path fill="#1C365B" d="M420.13 101.87 H438.8 V184 H420.13 Z"/>
+  <path fill="#1C365B" d="M454.67 72 H473.33 V184 H454.67 Z"/>
+  <path fill="#1C365B" d="M514.4 101.87 H536.33 L473.33 164.87 V142.93 Z"/>
+  <path fill="#1C365B" d="M475.2 141.07 L497.13 141.07 L540.07 184 H518.13 Z"/>
+  <path fill="#1C365B" d="M552.2 72 H570.87 V184 H552.2 Z"/>
+  <path fill="#1C365B" d="M611.93 101.87 H633.87 L570.87 164.87 V142.93 Z"/>
+  <path fill="#1C365B" d="M572.73 141.07 L594.67 141.07 L637.6 184 H615.67 Z"/>
+  <path fill="#1C365B" fill-rule="evenodd" d="M691.27 99.07 A43.87 43.87 0 1 1 691.27 186.8 A43.87 43.87 0 1 1 691.27 99.07 Z M691.27 115.87 A25.2 27.07 0 1 0 691.27 170 A25.2 27.07 0 1 0 691.27 115.87 Z"/>
+  <path fill="#1C365B" d="M716.47 101.87 H735.13 V184 H716.47 Z"/>
+  <path fill="#1C365B" d="M861.66 98.6 A58.8 58.8 0 1 0 861.66 157.4 L845.49 149 A40.13 42 0 1 1 845.49 107 Z"/>
+  <path fill="#1C365B" d="M874.72 72 H893.39 V167.67 H941.92 V184 H874.72 Z"/>
+  </g>
+</svg>
